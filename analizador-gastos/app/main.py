@@ -1,5 +1,6 @@
 from contextlib import asynccontextmanager
-from datetime import date
+from datetime import date, timedelta
+from decimal import Decimal
 import csv
 import hashlib
 import io
@@ -13,6 +14,7 @@ from fastapi.staticfiles import StaticFiles
 
 from .analysis import DataError, MAX_BYTES, parse_csv, summarize
 from .database import connection, initialize
+from .personal import MovementInput, ProfileInput, budget_reference, money, today_in_colombia
 
 BASE = Path(__file__).resolve().parent
 
@@ -23,7 +25,7 @@ async def lifespan(app):
     yield
 
 
-app = FastAPI(title="Cuenta Clara · Financial Analytics", version="1.0.0", lifespan=lifespan)
+app = FastAPI(title="Cuenta Clara · Financial Analytics", version="1.1.0", lifespan=lifespan)
 app.mount("/static", StaticFiles(directory=BASE / "static"), name="static")
 
 
@@ -61,7 +63,7 @@ async def import_csv(file: UploadFile):
         with connection() as db:
             cursor = db.execute("INSERT INTO imports(filename, checksum, row_count) VALUES (?,?,?)", ((file.filename or "archivo.csv")[:200], checksum, len(rows)))
             import_id = cursor.lastrowid
-            db.executemany("INSERT INTO movements(import_id,fecha,descripcion,categoria,tipo,monto) VALUES (?,?,?,?,?,?)", [(import_id, r["fecha"], r["descripcion"], r["categoria"], r["tipo"], r["monto"]) for r in rows])
+            db.executemany("INSERT INTO movements(import_id,fecha,descripcion,categoria,tipo,monto,detalle) VALUES (?,?,?,?,?,?,?)", [(import_id, r["fecha"], r["descripcion"], r["categoria"], r["tipo"], r["monto"], r.get("detalle", "")) for r in rows])
     except sqlite3.IntegrityError as exc:
         raise HTTPException(409, "Este archivo ya fue importado") from exc
     return {"id": import_id, **summarize(rows)}
@@ -93,7 +95,7 @@ def get_dashboard(desde: date | None = None, hasta: date | None = None, categori
 def export_csv(desde: date | None = None, hasta: date | None = None, categoria: str | None = None, tipo: str | None = Query(None, pattern="^(ingreso|gasto)$")):
     rows = filtered_rows(desde, hasta, categoria, tipo)
     stream = io.StringIO(newline="")
-    fields = ["fecha", "descripcion", "categoria", "tipo", "monto"]
+    fields = ["fecha", "descripcion", "categoria", "tipo", "monto", "detalle"]
     writer = csv.DictWriter(stream, fieldnames=fields, extrasaction="ignore")
     writer.writeheader()
     for row in rows:
@@ -120,3 +122,77 @@ def delete_import(import_id: int):
 @app.get("/api/sample")
 def sample_csv():
     return FileResponse(BASE.parent / "data" / "demo.csv", media_type="text/csv", filename="demo.csv")
+
+
+def load_profile():
+    with connection() as db:
+        profile = db.execute("SELECT * FROM profile WHERE id=1").fetchone()
+        if not profile:
+            return {"configurado": False, "gastos_principales": []}
+        expenses = db.execute("SELECT categoria,monto,detalle FROM budget_expenses WHERE profile_id=1 ORDER BY id")
+        return {"configurado": True, "ingreso_monto": profile["ingreso_monto"],
+                "ingreso_frecuencia": profile["ingreso_frecuencia"],
+                "updated_at": profile["updated_at"],
+                "gastos_principales": [dict(row) for row in expenses]}
+
+
+@app.get("/api/profile")
+def get_profile():
+    return load_profile()
+
+
+@app.put("/api/profile")
+def save_profile(profile: ProfileInput):
+    """Save a reference budget without creating any real transactions."""
+    with connection() as db:
+        db.execute("""INSERT INTO profile(id,ingreso_monto,ingreso_frecuencia) VALUES (1,?,?)
+            ON CONFLICT(id) DO UPDATE SET ingreso_monto=excluded.ingreso_monto,
+            ingreso_frecuencia=excluded.ingreso_frecuencia, updated_at=CURRENT_TIMESTAMP""",
+            (money(profile.ingreso_monto), profile.ingreso_frecuencia))
+        db.execute("DELETE FROM budget_expenses WHERE profile_id=1")
+        db.executemany("INSERT INTO budget_expenses(profile_id,categoria,monto,detalle) VALUES (1,?,?,?)",
+                       [(item.categoria, money(item.monto), item.detalle) for item in profile.gastos_principales])
+    return load_profile()
+
+
+@app.post("/api/movements", status_code=201)
+def create_movement(movement: MovementInput):
+    if movement.fecha > today_in_colombia():
+        raise HTTPException(400, "La fecha de un movimiento real no puede estar en el futuro")
+    with connection() as db:
+        cursor = db.execute("""INSERT INTO movements
+            (fecha,descripcion,categoria,tipo,monto,detalle,origen)
+            VALUES (?,?,?,?,?,?,'manual')""",
+            (movement.fecha.isoformat(), movement.descripcion, movement.categoria,
+             movement.tipo, money(movement.monto), movement.detalle))
+        return dict(db.execute("SELECT * FROM movements WHERE id=?", (cursor.lastrowid,)).fetchone())
+
+
+@app.delete("/api/movements/{movement_id}")
+def delete_movement(movement_id: int):
+    with connection() as db:
+        row = db.execute("SELECT origen FROM movements WHERE id=?", (movement_id,)).fetchone()
+        if not row:
+            raise HTTPException(404, "Movimiento no encontrado")
+        if row["origen"] != "manual":
+            raise HTTPException(409, "Este movimiento pertenece a un CSV; elimínalo desde su importación")
+        db.execute("DELETE FROM movements WHERE id=?", (movement_id,))
+    return {"deleted": movement_id}
+
+
+@app.get("/api/summary")
+def personal_summary(dias: int = Query(30)):
+    if dias not in {15, 30}:
+        raise HTTPException(400, "Selecciona un período de 15 o 30 días")
+    end = today_in_colombia()
+    start = end - timedelta(days=dias - 1)
+    actual = summarize(filtered_rows(start, end))
+    profile = load_profile()
+    income = Decimal(actual["ingresos"])
+    expense = Decimal(actual["gastos"])
+    return {
+        "dias": dias, "desde": start.isoformat(), "hasta": end.isoformat(),
+        "zona_horaria": "America/Bogota", "reales": actual,
+        "porcentaje_ingresos_gastado": money(expense / income * 100) if income else None,
+        "referencia": budget_reference(profile, dias) if profile["configurado"] else None,
+    }

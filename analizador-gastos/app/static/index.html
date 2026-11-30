@@ -1,11 +1,111 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cuenta Clara · Finanzas</title><link rel="stylesheet" href="/static/style.css"><script src="/static/app.js" defer></script></head>
-<body><aside><a class="brand" href="/">◈ Cuenta Clara</a><span class="small">FINANZAS PERSONALES</span><a class="nav active" href="#overview">▦ Resumen general</a><a class="nav" href="#transactions">⇄ Movimientos</a><a class="nav" href="#imports">↥ Importaciones</a><div class="aside-bottom"><span class="dot"></span> Almacenamiento local<br><small>Tu información, en tu equipo.</small></div></aside>
-<main id="overview"><header><div><span class="eyebrow">TU DINERO, CON PERSPECTIVA</span><h1>Un panorama más claro.</h1><p>Convierte tus movimientos en decisiones informadas.</p></div><a class="button secondary" href="/api/sample">↓ CSV de ejemplo</a></header>
-<section class="upload"><div><span class="eyebrow">EMPIEZA AQUÍ</span><h2>Dale contexto a tus números</h2><p>Importa un CSV con fecha, descripción, categoría, tipo y monto.<br>Una sola moneda por archivo · UTF-8 · Máximo 2 MB.</p></div><form id="upload-form"><label class="file-label" for="file">Selecciona un archivo CSV</label><input id="file" type="file" accept=".csv,text/csv" required><button id="upload-button" type="submit">↥ Importar movimientos</button></form></section>
-<p id="message" role="status" aria-live="polite"></p>
-<form id="filters" class="filters"><label>Desde<input type="date" name="desde"></label><label>Hasta<input type="date" name="hasta"></label><label>Categoría<select name="categoria" id="category"><option value="">Todas las categorías</option></select></label><label>Tipo<select name="tipo"><option value="">Todos los movimientos</option><option value="ingreso">Ingresos</option><option value="gasto">Gastos</option></select></label><button type="submit">Aplicar filtros</button><button type="reset" class="secondary">Limpiar</button></form>
-<section class="metrics" aria-label="Resumen financiero"><article><span>Ingresos</span><strong id="income">—</strong><small>Entradas del período</small></article><article><span>Gastos</span><strong id="expense">—</strong><small>Salidas del período</small></article><article class="balance"><span>Balance disponible</span><strong id="balance">—</strong><small>Ingresos menos gastos</small></article><article><span>Movimientos</span><strong id="count">—</strong><small>Registros en la selección</small></article></section>
-<section class="charts"><article class="panel"><div class="panel-title"><div><h2>Evolución mensual</h2><p>Ingresos y gastos en el tiempo</p></div><div class="legend"><span>● Ingresos</span><span>● Gastos</span></div></div><div id="monthly" class="monthly"></div></article><article class="panel"><h2>¿En qué se va tu dinero?</h2><p>Gastos por categoría</p><div id="categories"></div></article></section>
-<section class="panel" id="transactions"><div class="panel-title"><div><h2>Todos los movimientos</h2><p id="table-caption">Detalle de tu selección</p></div><a class="button secondary" id="export" href="/api/export">↓ Exportar CSV</a></div><div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Descripción</th><th>Categoría</th><th>Tipo</th><th class="right">Monto</th></tr></thead><tbody id="rows"></tbody></table></div><div class="pagination"><button class="secondary" id="prev">← Anterior</button><span id="page-info"></span><button class="secondary" id="next">Siguiente →</button></div></section>
-<section class="panel" id="imports"><h2>Historial de importaciones</h2><p>Eliminar una importación elimina todos sus movimientos.</p><div id="import-list"></div></section><footer>Cuenta Clara · Proyecto de portafolio · Importes mostrados en COP. Usa archivos en esa moneda.<br>Los datos de ejemplo son sintéticos. No conectamos cuentas bancarias.</footer></main></body></html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cuenta Clara · Finanzas</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/personal.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <aside>
+    <a class="brand" href="/">◈ Cuenta Clara</a>
+    <span class="small">FINANZAS PERSONALES</span>
+    <nav aria-label="Secciones">
+      <a class="nav" href="#profile">◎ Mi presupuesto</a>
+      <a class="nav" href="#daily">＋ Registrar movimiento</a>
+      <a class="nav active" href="#period-summary">◷ Mi resumen</a>
+      <a class="nav" href="#overview">▦ Explorar movimientos</a>
+      <a class="nav" href="#imports">↥ Importaciones</a>
+    </nav>
+    <div class="aside-bottom"><span class="dot"></span> Almacenamiento local<br><small>Tu información, en tu equipo.</small></div>
+  </aside>
+  <main>
+    <header>
+      <div><span class="eyebrow">TU DINERO, CON PERSPECTIVA</span><h1>Un panorama más claro.</h1><p>Organiza lo habitual. Registra lo que pasa. Entiende tu dinero.</p></div>
+      <a class="button" href="#daily">＋ Añadir movimiento</a>
+    </header>
+    <p id="message" role="status" aria-live="polite"></p>
+
+    <div class="personal-grid">
+      <section class="panel" id="profile" aria-labelledby="profile-title">
+        <span class="eyebrow">01 · TU PUNTO DE PARTIDA</span>
+        <h2 id="profile-title">Mi presupuesto habitual</h2>
+        <p>Responde estas preguntas y podrás comparar tu plan con lo que registras. Puedes cambiarlo cuando quieras.</p>
+        <form id="profile-form">
+          <fieldset>
+            <legend>¿Cuánto recibes habitualmente?</legend>
+            <div class="form-grid">
+              <label>Ingreso por cobro (COP)<input name="ingreso_monto" type="number" inputmode="decimal" min="0" max="999999999999.99" step="0.01" placeholder="Ej. 1500000; 0 si no recibes ingresos" required></label>
+              <label>¿Cada cuánto lo recibes?<select name="ingreso_frecuencia"><option value="mensual">Cada mes</option><option value="quincenal">Cada 15 días</option><option value="semanal">Cada semana</option></select></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>¿Cuáles son tus gastos principales?</legend>
+            <p class="hint">Anota cuánto estimas gastar al mes en cada concepto. Si eliges “Otro”, describe para qué es.</p>
+            <div id="budget-rows"></div>
+            <button type="button" class="secondary" id="add-budget">＋ Añadir gasto principal</button>
+            <p id="budget-total" class="budget-total"></p>
+          </fieldset>
+          <p class="notice">Estos datos son una referencia: no crean ingresos ni gastos en el historial. Registra cada movimiento cuando ocurra.</p>
+          <button type="submit" id="save-profile">Guardar presupuesto</button>
+          <p id="profile-message" role="status" aria-live="polite" class="form-message"></p>
+        </form>
+      </section>
+
+      <section class="panel" id="daily" aria-labelledby="daily-title">
+        <span class="eyebrow">02 · UN POCO CADA DÍA</span>
+        <h2 id="daily-title">Registrar un movimiento</h2>
+        <p>Añade tus ingresos y gastos a medida que ocurren. Se guardarán junto con los movimientos que importes.</p>
+        <form id="movement-form">
+          <div class="form-grid">
+            <label>Fecha<input type="date" name="fecha" id="movement-date" required></label>
+            <label>Tipo<select name="tipo" id="movement-type"><option value="gasto">Gasto</option><option value="ingreso">Ingreso</option></select></label>
+            <label>Categoría<select name="categoria" id="movement-category" required></select></label>
+            <label>Monto (COP)<input name="monto" type="number" inputmode="decimal" min="0.01" max="999999999999.99" step="0.01" placeholder="Ej. 25000" required></label>
+            <label class="full-width">Concepto<input name="descripcion" maxlength="300" placeholder="Ej. Almuerzo del lunes" required></label>
+            <label class="full-width other-field" id="movement-detail-wrap" hidden>Información extra sobre “Otro”<textarea name="detalle" id="movement-detail" maxlength="500" rows="3" placeholder="Explica de qué se trata este movimiento" disabled></textarea></label>
+          </div>
+          <button type="submit" id="save-movement">Guardar movimiento</button>
+          <p id="movement-message" role="status" aria-live="polite" class="form-message"></p>
+        </form>
+        <div class="daily-help"><strong>Un hábito que sí se nota.</strong><p>Registra también los cobros que recibas: así tu resumen podrá mostrar qué parte de tus ingresos ya gastaste.</p><a href="#transactions">Ver y eliminar movimientos registrados →</a></div>
+      </section>
+    </div>
+
+    <section class="panel" id="period-summary" aria-labelledby="summary-title">
+      <div class="panel-title">
+        <div><span class="eyebrow">03 · MIRA CÓMO VAS</span><h2 id="summary-title">Tu resumen reciente</h2><p id="period-dates">Cargando período…</p></div>
+        <div class="period-toggle" role="group" aria-label="Período del resumen"><button type="button" data-days="15" aria-pressed="false">Últimos 15 días</button><button type="button" data-days="30" aria-pressed="true">Últimos 30 días</button></div>
+      </div>
+      <p id="summary-message" role="status" aria-live="polite" class="form-message"></p>
+      <div class="summary-metrics">
+        <article><span>Ingresos registrados</span><strong id="period-income">—</strong></article>
+        <article><span>Gastos registrados</span><strong id="period-expense">—</strong></article>
+        <article class="balance"><span>Balance del período</span><strong id="period-balance">—</strong></article>
+      </div>
+      <p id="period-insight" class="period-insight"></p>
+      <div id="reference" class="reference" hidden>
+        <h3>Tu presupuesto como referencia</h3>
+        <div class="reference-values"><div><span>Ingreso estimado para el período</span><strong id="expected-income">—</strong></div><div><span>Gastos principales estimados</span><strong id="expected-expense">—</strong></div><div><span>Balance planificado</span><strong id="expected-balance">—</strong></div></div>
+        <p class="hint">Estimación proporcional: mes de 30 días, quincena de 15 y semana de 7. No representa fechas de cobro ni pagos realizados.</p>
+      </div>
+      <p id="reference-empty" class="notice" hidden>Completa <a href="#profile">Mi presupuesto habitual</a> para ver una referencia de tus ingresos y gastos esperados.</p>
+      <p class="hint">Incluye hoy y los días anteriores, según la hora de Colombia. Reúne todos los movimientos del período; los filtros de abajo solo cambian la vista de exploración.</p>
+    </section>
+
+    <section class="upload" aria-labelledby="upload-title"><div><span class="eyebrow">¿YA TIENES TUS DATOS?</span><h2 id="upload-title">También puedes importar un CSV</h2><p>Fecha, descripción, categoría, tipo y monto.<br>Una sola moneda por archivo · UTF-8 · Máximo 2 MB.</p><a class="sample-link" href="/api/sample">↓ Descargar CSV de ejemplo</a></div><form id="upload-form"><label class="file-label" for="file">Selecciona un archivo CSV</label><input id="file" type="file" accept=".csv,text/csv" required><button id="upload-button" type="submit">↥ Importar movimientos</button><p id="upload-message" role="status" aria-live="polite" class="form-message"></p></form></section>
+
+    <section id="overview" aria-labelledby="overview-title">
+      <div class="section-heading"><h2 id="overview-title">Explorar tus movimientos</h2><p>Consulta todo el historial o ajusta los filtros.</p></div>
+      <form id="filters" class="filters"><label>Desde<input type="date" name="desde"></label><label>Hasta<input type="date" name="hasta"></label><label>Categoría<select name="categoria" id="category"><option value="">Todas las categorías</option></select></label><label>Tipo<select name="tipo"><option value="">Todos los movimientos</option><option value="ingreso">Ingresos</option><option value="gasto">Gastos</option></select></label><button type="submit">Aplicar filtros</button><button type="reset" class="secondary">Limpiar</button></form>
+      <section class="metrics" aria-label="Resumen de la selección"><article><span>Ingresos</span><strong id="income">—</strong><small>Entradas de la selección</small></article><article><span>Gastos</span><strong id="expense">—</strong><small>Salidas de la selección</small></article><article class="balance"><span>Balance de movimientos</span><strong id="balance">—</strong><small>Ingresos menos gastos</small></article><article><span>Movimientos</span><strong id="count">—</strong><small>Registros en la selección</small></article></section>
+      <section class="charts"><article class="panel"><div class="panel-title"><div><h2>Evolución mensual</h2><p>Ingresos y gastos en el tiempo</p></div><div class="legend"><span>● Ingresos</span><span>● Gastos</span></div></div><div id="monthly" class="monthly"></div></article><article class="panel"><h2>¿En qué se va tu dinero?</h2><p>Gastos por categoría</p><div id="categories"></div></article></section>
+    </section>
+    <section class="panel" id="transactions"><div class="panel-title"><div><h2>Todos los movimientos</h2><p>Los registros manuales se pueden eliminar individualmente.</p></div><a class="button secondary" id="export" href="/api/export">↓ Exportar CSV</a></div><div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Concepto e información extra</th><th>Categoría</th><th>Tipo</th><th class="right">Monto</th><th>Origen / acciones</th></tr></thead><tbody id="rows"></tbody></table></div><div class="pagination"><button class="secondary" id="prev">← Anterior</button><span id="page-info"></span><button class="secondary" id="next">Siguiente →</button></div></section>
+    <section class="panel" id="imports"><h2>Historial de importaciones</h2><p>Eliminar una importación elimina sus movimientos. Los registros manuales se conservan.</p><div id="import-list"></div></section>
+    <footer>Cuenta Clara · Proyecto de portafolio · Importes en COP · Perfil local individual.<br>Los datos de ejemplo son sintéticos. No conectamos cuentas bancarias.</footer>
+  </main>
+</body>
+</html>

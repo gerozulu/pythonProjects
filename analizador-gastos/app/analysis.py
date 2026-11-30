@@ -63,6 +63,12 @@ def parse_csv(content: bytes) -> list[dict]:
                 raise DataError(f"Fila {number}: monto fuera de rango")
             if len(values["descripcion"]) > 300 or len(values["categoria"]) > 80:
                 raise DataError(f"Fila {number}: descripción o categoría demasiado larga")
+            detail = (row.get("detalle") or "").strip()
+            if len(detail) > 500:
+                raise DataError(f"Fila {number}: información extra demasiado larga")
+            # Do not add an empty key: preserve checksums of existing imports.
+            if detail:
+                values["detalle"] = detail
             values["monto"] = format(amount, ".2f")
             movements.append(values)
     except csv.Error as exc:
