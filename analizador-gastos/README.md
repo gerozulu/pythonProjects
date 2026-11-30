@@ -1,6 +1,6 @@
 # Cuenta Clara · Analizador financiero
 
-Dashboard local para importar movimientos CSV, validar datos y explorar ingresos, gastos y balance. Evoluciona la primera API de este repositorio hacia una aplicación de portafolio con persistencia, visualización y pruebas.
+Aplicación local para definir un presupuesto, registrar movimientos diarios o importar CSV y explorar ingresos, gastos y balance. Evoluciona la primera API de este repositorio hacia una aplicación de portafolio con persistencia, visualización y pruebas.
 
 ## Inicio rápido (Windows / PowerShell)
 
@@ -17,13 +17,31 @@ Abre **http://127.0.0.1:8000** para la interfaz o **http://127.0.0.1:8000/docs**
 
 Usa Python 3.12 o posterior. Probado con Python 3.14 de 32 bits en Windows; se recomienda 64 bits para incorporar Pandas en una futura versión. Esta entrega usa `csv`, `Decimal` y SQLite de la biblioteca estándar, sin Pandas.
 
-1. Descarga el CSV de ejemplo desde la interfaz.
-2. Selecciónalo e importa sus **348 movimientos sintéticos** de doce meses.
-3. Explora categorías, filtra fechas y exporta la selección.
-4. Importar el mismo conjunto de filas otra vez devuelve 409. El historial permite eliminar una importación y sus movimientos.
+1. Completa **Mi presupuesto habitual**: ingreso por cobro, frecuencia y gastos principales mensuales. Puedes indicar ingreso cero y quitar las filas de gastos que no necesites.
+2. Registra un ingreso o gasto real desde **Registrar un movimiento**, sin necesitar un archivo.
+3. Elige **Últimos 15 días** o **Últimos 30 días** para ver tus ingresos, gastos y balance recientes junto al presupuesto de referencia.
+4. Opcionalmente, descarga e importa el CSV de ejemplo con **348 movimientos sintéticos** de doce meses. Explora categorías, filtra fechas y exporta la selección.
+5. Importar el mismo conjunto de filas otra vez devuelve 409. El historial permite eliminar una importación; los registros manuales se eliminan individualmente desde la tabla.
+
+## Presupuesto, registro diario y resúmenes
+
+El cuestionario guarda un **perfil local individual**, con ingreso habitual mensual, quincenal o semanal y hasta 30 gastos principales expresados al mes. Estos valores son estimaciones: guardarlos o editarlos no crea transacciones ni modifica las registradas.
+
+En los formularios, seleccionar **Otro** muestra un recuadro de información extra obligatorio, de hasta 500 caracteres. El servidor también exige esta descripción. Los detalles se conservan al recargar, aparecen en el historial y se incluyen en la exportación CSV.
+
+El resumen usa la fecha actual de **Colombia (UTC-5)**: incluye hoy y los 14 o 29 días anteriores. Reúne movimientos manuales y CSV, excluye fechas futuras y no depende de los filtros del explorador. Sin ingresos registrados, muestra el balance pero no calcula un porcentaje de gasto sobre ingresos.
+
+La referencia se prorratea con mes de 30 días, quincena de 15 y semana de 7; se redondea a dos decimales antes de calcular el balance planificado. Es una comparación con el presupuesto, no un calendario de cobros. Los gastos habituales no se descuentan otra vez del balance real.
+
+Los ejemplos CSV cubren todo 2026; para el resumen reciente solo cuentan sus filas dentro de las fechas indicadas en pantalla. También puedes registrar movimientos con la fecha de hoy.
+
+Al iniciar esta versión, la base anterior se migra automáticamente conservando importaciones, identificadores y movimientos. No borres `storage/gastos.db` para actualizar. Como precaución al reemplazar archivos del proyecto, conserva esa carpeta.
 
 ## Funciones
 
+- Cuestionario de presupuesto editable y registro diario de ingresos y gastos.
+- Información extra obligatoria para la categoría Otro en ambos formularios.
+- Resúmenes móviles de 15/30 días y comparación con ingresos/gastos habituales.
 - Importación CSV con comas o punto y coma; UTF-8 y BOM.
 - Validación de columnas, campos, fechas reales, tipo y montos.
 - Importación atómica: una fila inválida impide guardar todo el archivo.
@@ -42,7 +60,7 @@ fecha,descripcion,categoria,tipo,monto
 2026-11-02,Supermercado,Alimentacion,gasto,120000
 ```
 
-Todos los campos son obligatorios. Fecha `AAAA-MM-DD`; tipo `ingreso` o `gasto`; monto mayor que cero, máximo `999999999999.99`, punto decimal y hasta dos decimales, sin separadores de miles. Encabezados toleran espacios exteriores y mayúsculas. Categorías distinguen mayúsculas. Descripción admite 300 caracteres y categoría 80.
+Los cinco campos mostrados son obligatorios. Fecha `AAAA-MM-DD`; tipo `ingreso` o `gasto`; monto mayor que cero, máximo `999999999999.99`, punto decimal y hasta dos decimales, sin separadores de miles. Encabezados toleran espacios exteriores y mayúsculas. Categorías distinguen mayúsculas. Descripción admite 300 caracteres y categoría 80. La columna opcional `detalle` admite 500 caracteres y se incluye al exportar. Los archivos iniciales de cinco columnas siguen siendo compatibles.
 
 La interfaz muestra **COP**. El CSV no lleva moneda: utiliza únicamente COP y no mezcles monedas. Los datos de demostración son ficticios, generados con semilla 42. No constituyen experiencia empresarial ni datos financieros reales.
 
@@ -53,12 +71,15 @@ Navegador (HTML/CSS/JS)
        ↓ HTTP / JSON / multipart
 FastAPI · app/main.py
        ↓
-Validación y cálculos · app/analysis.py
+CSV y cálculos · app/analysis.py
+Presupuesto y validación de formularios · app/personal.py
        ↓
 Persistencia SQLite · app/database.py
 ```
 
 `POST /analyze` calcula sin guardar y conserva el endpoint de la primera versión. `POST /api/imports` valida y guarda. `GET /api/dashboard` devuelve resumen, series y una página de movimientos. `GET /api/export` exporta los mismos filtros. `GET /api/imports` y `DELETE /api/imports/{id}` gestionan el historial.
+
+`GET/PUT /api/profile` consulta y actualiza el presupuesto. `POST /api/movements` registra un movimiento y `DELETE /api/movements/{id}` elimina únicamente registros manuales. `GET /api/summary?dias=15` o `dias=30` devuelve el resumen reciente y la referencia presupuestaria. Las tablas `profile` y `budget_expenses` guardan el cuestionario; `movements.origen` distingue CSV y registros manuales, que no dependen de una importación.
 
 La base se crea en `storage/gastos.db`, excluida de Git. Puedes cambiar su ruta mediante la variable `GASTOS_DB`. Las consultas usan parámetros SQL. Las cadenas importadas se presentan con `textContent` en el navegador.
 
@@ -69,7 +90,9 @@ La base se crea en `storage/gastos.db`, excluida de Git. Puedes cambiar su ruta 
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-Cubren los totales iniciales, precisión decimal, fechas inexistentes, valores no finitos, filas incompletas, codificación, filtros, paginación, duplicados, transacciones, exportación y eliminación. Las pruebas usan una base temporal; no modifican tus datos.
+**51 pruebas aprobadas**. Cubren los totales iniciales, precisión decimal, fechas inexistentes, valores no finitos, filas incompletas, codificación, filtros, paginación, duplicados, transacciones, exportación y eliminación. También cubren el cuestionario, Otro obligatorio, ingreso cero, límites inclusivos de 15/30 días, cambios de año, redondeo y migración de una base anterior. Las pruebas usan una base temporal; no modifican tus datos.
+
+Se comprobó además el flujo real de formularios, persistencia tras recarga, exportación y eliminación en Edge automatizado, con vistas de escritorio (1440 px) y móvil (390 px), sin errores JavaScript ni desbordamiento horizontal de la página.
 
 `requirements-lock.txt` registra el entorno exacto usado para validar esta entrega. `requirements.txt` contiene las dependencias directas. El lock fue generado en Windows/Python 3.14: verifica disponibilidad al usar otra plataforma.
 
@@ -90,7 +113,7 @@ Descripción sugerida (ajústala a lo que hayas estudiado y puedas explicar):
 
 ### English summary
 
-Cuenta Clara is a local-first financial analytics dashboard built with Python, FastAPI, SQLite and vanilla JavaScript. It validates CSV transactions, prevents duplicate imports, stores records atomically and offers date/category filters, monthly comparisons and CSV export. Monetary calculations use Decimal. The demo contains 348 reproducible synthetic transactions. Built with AI assistance; designed as a portfolio and learning project.
+Cuenta Clara is a local-first financial analytics dashboard built with Python, FastAPI, SQLite and vanilla JavaScript. Users can set a recurring budget, log daily income and expenses with conditional Other details, and review rolling 15/30-day summaries against prorated budget estimates. CSV imports, filters, monthly charts and exports remain supported. Monetary calculations use Decimal. The demo contains 348 reproducible synthetic transactions, and 51 automated tests cover core behavior and database upgrades. Built with AI assistance; designed as a portfolio and learning project.
 
 ## Límites y siguientes pasos
 
