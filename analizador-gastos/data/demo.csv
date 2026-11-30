@@ -1,0 +1,349 @@
+fecha,descripcion,categoria,tipo,monto
+2026-01-01,Salario de ejemplo,Trabajo,ingreso,2800000.00
+2026-01-02,Compra de alimentos,Alimentacion,gasto,15000.00
+2026-01-03,Actividad recreativa,Ocio,gasto,46000.00
+2026-01-04,Transporte diario,Transporte,gasto,10000.00
+2026-01-05,Compra de alimentos,Alimentacion,gasto,81000.00
+2026-01-06,Compra de alimentos,Alimentacion,gasto,87000.00
+2026-01-07,Servicio del hogar,Servicios,gasto,29000.00
+2026-01-08,Compra de alimentos,Alimentacion,gasto,23000.00
+2026-01-09,Transporte diario,Transporte,gasto,13000.00
+2026-01-10,Material de estudio,Educacion,gasto,53000.00
+2026-01-11,Compra de alimentos,Alimentacion,gasto,83000.00
+2026-01-12,Transporte diario,Transporte,gasto,23000.00
+2026-01-13,Servicio del hogar,Servicios,gasto,53000.00
+2026-01-14,Servicio del hogar,Servicios,gasto,100000.00
+2026-01-15,Actividad recreativa,Ocio,gasto,15000.00
+2026-01-16,Transporte diario,Transporte,gasto,19000.00
+2026-01-17,Actividad recreativa,Ocio,gasto,50000.00
+2026-01-18,Transporte diario,Transporte,gasto,12000.00
+2026-01-19,Actividad recreativa,Ocio,gasto,28000.00
+2026-01-20,Compra de alimentos,Alimentacion,gasto,60000.00
+2026-01-21,Compra de alimentos,Alimentacion,gasto,57000.00
+2026-01-22,Actividad recreativa,Ocio,gasto,48000.00
+2026-01-23,Compra de alimentos,Alimentacion,gasto,70000.00
+2026-01-24,Material de estudio,Educacion,gasto,22000.00
+2026-01-25,Servicio del hogar,Servicios,gasto,35000.00
+2026-01-26,Material de estudio,Educacion,gasto,33000.00
+2026-01-27,Material de estudio,Educacion,gasto,38000.00
+2026-01-28,Material de estudio,Educacion,gasto,27000.00
+2026-01-15,Trabajo independiente de ejemplo,Freelance,ingreso,350000.00
+2026-02-01,Salario de ejemplo,Trabajo,ingreso,2800000.00
+2026-02-02,Compra de alimentos,Alimentacion,gasto,17000.00
+2026-02-03,Transporte diario,Transporte,gasto,15000.00
+2026-02-04,Compra de alimentos,Alimentacion,gasto,41000.00
+2026-02-05,Compra de alimentos,Alimentacion,gasto,60000.00
+2026-02-06,Actividad recreativa,Ocio,gasto,73000.00
+2026-02-07,Actividad recreativa,Ocio,gasto,35000.00
+2026-02-08,Actividad recreativa,Ocio,gasto,60000.00
+2026-02-09,Transporte diario,Transporte,gasto,14000.00
+2026-02-10,Compra de alimentos,Alimentacion,gasto,89000.00
+2026-02-11,Transporte diario,Transporte,gasto,23000.00
+2026-02-12,Transporte diario,Transporte,gasto,11000.00
+2026-02-13,Servicio del hogar,Servicios,gasto,73000.00
+2026-02-14,Actividad recreativa,Ocio,gasto,43000.00
+2026-02-15,Actividad recreativa,Ocio,gasto,22000.00
+2026-02-16,Transporte diario,Transporte,gasto,7000.00
+2026-02-17,Actividad recreativa,Ocio,gasto,66000.00
+2026-02-18,Actividad recreativa,Ocio,gasto,23000.00
+2026-02-19,Transporte diario,Transporte,gasto,24000.00
+2026-02-20,Actividad recreativa,Ocio,gasto,42000.00
+2026-02-21,Servicio del hogar,Servicios,gasto,75000.00
+2026-02-22,Servicio del hogar,Servicios,gasto,43000.00
+2026-02-23,Actividad recreativa,Ocio,gasto,32000.00
+2026-02-24,Transporte diario,Transporte,gasto,23000.00
+2026-02-25,Material de estudio,Educacion,gasto,31000.00
+2026-02-26,Material de estudio,Educacion,gasto,42000.00
+2026-02-27,Material de estudio,Educacion,gasto,40000.00
+2026-02-28,Actividad recreativa,Ocio,gasto,43000.00
+2026-02-15,Trabajo independiente de ejemplo,Freelance,ingreso,350000.00
+2026-03-01,Salario de ejemplo,Trabajo,ingreso,2800000.00
+2026-03-02,Transporte diario,Transporte,gasto,22000.00
+2026-03-03,Servicio del hogar,Servicios,gasto,36000.00
+2026-03-04,Compra de alimentos,Alimentacion,gasto,26000.00
+2026-03-05,Transporte diario,Transporte,gasto,11000.00
+2026-03-06,Servicio del hogar,Servicios,gasto,101000.00
+2026-03-07,Compra de alimentos,Alimentacion,gasto,61000.00
+2026-03-08,Servicio del hogar,Servicios,gasto,101000.00
+2026-03-09,Servicio del hogar,Servicios,gasto,92000.00
+2026-03-10,Actividad recreativa,Ocio,gasto,16000.00
+2026-03-11,Compra de alimentos,Alimentacion,gasto,80000.00
+2026-03-12,Actividad recreativa,Ocio,gasto,58000.00
+2026-03-13,Compra de alimentos,Alimentacion,gasto,49000.00
+2026-03-14,Servicio del hogar,Servicios,gasto,45000.00
+2026-03-15,Servicio del hogar,Servicios,gasto,25000.00
+2026-03-16,Actividad recreativa,Ocio,gasto,79000.00
+2026-03-17,Transporte diario,Transporte,gasto,22000.00
+2026-03-18,Compra de alimentos,Alimentacion,gasto,92000.00
+2026-03-19,Actividad recreativa,Ocio,gasto,79000.00
+2026-03-20,Material de estudio,Educacion,gasto,27000.00
+2026-03-21,Transporte diario,Transporte,gasto,17000.00
+2026-03-22,Transporte diario,Transporte,gasto,23000.00
+2026-03-23,Material de estudio,Educacion,gasto,15000.00
+2026-03-24,Material de estudio,Educacion,gasto,35000.00
+2026-03-25,Servicio del hogar,Servicios,gasto,27000.00
+2026-03-26,Compra de alimentos,Alimentacion,gasto,58000.00
+2026-03-27,Actividad recreativa,Ocio,gasto,45000.00
+2026-03-28,Compra de alimentos,Alimentacion,gasto,42000.00
+2026-03-15,Trabajo independiente de ejemplo,Freelance,ingreso,350000.00
+2026-04-01,Salario de ejemplo,Trabajo,ingreso,2800000.00
+2026-04-02,Material de estudio,Educacion,gasto,20000.00
+2026-04-03,Compra de alimentos,Alimentacion,gasto,74000.00
+2026-04-04,Compra de alimentos,Alimentacion,gasto,80000.00
+2026-04-05,Transporte diario,Transporte,gasto,10000.00
+2026-04-06,Servicio del hogar,Servicios,gasto,95000.00
+2026-04-07,Transporte diario,Transporte,gasto,14000.00
+2026-04-08,Material de estudio,Educacion,gasto,53000.00
+2026-04-09,Servicio del hogar,Servicios,gasto,52000.00
+2026-04-10,Material de estudio,Educacion,gasto,59000.00
+2026-04-11,Transporte diario,Transporte,gasto,15000.00
+2026-04-12,Servicio del hogar,Servicios,gasto,108000.00
+2026-04-13,Actividad recreativa,Ocio,gasto,71000.00
+2026-04-14,Material de estudio,Educacion,gasto,43000.00
+2026-04-15,Compra de alimentos,Alimentacion,gasto,43000.00
+2026-04-16,Transporte diario,Transporte,gasto,8000.00
+2026-04-17,Actividad recreativa,Ocio,gasto,17000.00
+2026-04-18,Material de estudio,Educacion,gasto,50000.00
+2026-04-19,Transporte diario,Transporte,gasto,24000.00
+2026-04-20,Transporte diario,Transporte,gasto,6000.00
+2026-04-21,Compra de alimentos,Alimentacion,gasto,92000.00
+2026-04-22,Compra de alimentos,Alimentacion,gasto,41000.00
+2026-04-23,Compra de alimentos,Alimentacion,gasto,16000.00
+2026-04-24,Actividad recreativa,Ocio,gasto,24000.00
+2026-04-25,Material de estudio,Educacion,gasto,30000.00
+2026-04-26,Actividad recreativa,Ocio,gasto,77000.00
+2026-04-27,Transporte diario,Transporte,gasto,23000.00
+2026-04-28,Transporte diario,Transporte,gasto,24000.00
+2026-04-15,Trabajo independiente de ejemplo,Freelance,ingreso,350000.00
+2026-05-01,Salario de ejemplo,Trabajo,ingreso,2800000.00
+2026-05-02,Material de estudio,Educacion,gasto,45000.00
+2026-05-03,Transporte diario,Transporte,gasto,21000.00
+2026-05-04,Servicio del hogar,Servicios,gasto,49000.00
+2026-05-05,Compra de alimentos,Alimentacion,gasto,24000.00
+2026-05-06,Servicio del hogar,Servicios,gasto,70000.00
+2026-05-07,Servicio del hogar,Servicios,gasto,77000.00
+2026-05-08,Servicio del hogar,Servicios,gasto,31000.00
+2026-05-09,Compra de alimentos,Alimentacion,gasto,19000.00
+2026-05-10,Servicio del hogar,Servicios,gasto,68000.00
+2026-05-11,Compra de alimentos,Alimentacion,gasto,43000.00
+2026-05-12,Transporte diario,Transporte,gasto,12000.00
+2026-05-13,Material de estudio,Educacion,gasto,43000.00
+2026-05-14,Transporte diario,Transporte,gasto,19000.00
+2026-05-15,Transporte diario,Transporte,gasto,14000.00
+2026-05-16,Servicio del hogar,Servicios,gasto,56000.00
+2026-05-17,Compra de alimentos,Alimentacion,gasto,68000.00
+2026-05-18,Material de estudio,Educacion,gasto,21000.00
+2026-05-19,Compra de alimentos,Alimentacion,gasto,81000.00
+2026-05-20,Compra de alimentos,Alimentacion,gasto,23000.00
+2026-05-21,Transporte diario,Transporte,gasto,11000.00
+2026-05-22,Servicio del hogar,Servicios,gasto,87000.00
+2026-05-23,Servicio del hogar,Servicios,gasto,52000.00
+2026-05-24,Servicio del hogar,Servicios,gasto,32000.00
+2026-05-25,Transporte diario,Transporte,gasto,18000.00
+2026-05-26,Compra de alimentos,Alimentacion,gasto,61000.00
+2026-05-27,Actividad recreativa,Ocio,gasto,73000.00
+2026-05-28,Actividad recreativa,Ocio,gasto,69000.00
+2026-05-15,Trabajo independiente de ejemplo,Freelance,ingreso,350000.00
+2026-06-01,Salario de ejemplo,Trabajo,ingreso,2800000.00
+2026-06-02,Material de estudio,Educacion,gasto,57000.00
+2026-06-03,Servicio del hogar,Servicios,gasto,44000.00
+2026-06-04,Transporte diario,Transporte,gasto,15000.00
+2026-06-05,Transporte diario,Transporte,gasto,7000.00
+2026-06-06,Material de estudio,Educacion,gasto,49000.00
+2026-06-07,Compra de alimentos,Alimentacion,gasto,52000.00
+2026-06-08,Compra de alimentos,Alimentacion,gasto,18000.00
+2026-06-09,Material de estudio,Educacion,gasto,45000.00
+2026-06-10,Material de estudio,Educacion,gasto,48000.00
+2026-06-11,Transporte diario,Transporte,gasto,7000.00
+2026-06-12,Material de estudio,Educacion,gasto,20000.00
+2026-06-13,Transporte diario,Transporte,gasto,8000.00
+2026-06-14,Material de estudio,Educacion,gasto,19000.00
+2026-06-15,Transporte diario,Transporte,gasto,18000.00
+2026-06-16,Compra de alimentos,Alimentacion,gasto,84000.00
+2026-06-17,Transporte diario,Transporte,gasto,24000.00
+2026-06-18,Material de estudio,Educacion,gasto,17000.00
+2026-06-19,Material de estudio,Educacion,gasto,20000.00
+2026-06-20,Servicio del hogar,Servicios,gasto,109000.00
+2026-06-21,Material de estudio,Educacion,gasto,51000.00
+2026-06-22,Material de estudio,Educacion,gasto,35000.00
+2026-06-23,Actividad recreativa,Ocio,gasto,41000.00
+2026-06-24,Actividad recreativa,Ocio,gasto,45000.00
+2026-06-25,Actividad recreativa,Ocio,gasto,65000.00
+2026-06-26,Transporte diario,Transporte,gasto,15000.00
+2026-06-27,Servicio del hogar,Servicios,gasto,65000.00
+2026-06-28,Compra de alimentos,Alimentacion,gasto,13000.00
+2026-06-15,Trabajo independiente de ejemplo,Freelance,ingreso,350000.00
+2026-07-01,Salario de ejemplo,Trabajo,ingreso,2800000.00
+2026-07-02,Servicio del hogar,Servicios,gasto,104000.00
+2026-07-03,Material de estudio,Educacion,gasto,21000.00
+2026-07-04,Compra de alimentos,Alimentacion,gasto,80000.00
+2026-07-05,Transporte diario,Transporte,gasto,22000.00
+2026-07-06,Actividad recreativa,Ocio,gasto,31000.00
+2026-07-07,Actividad recreativa,Ocio,gasto,23000.00
+2026-07-08,Transporte diario,Transporte,gasto,17000.00
+2026-07-09,Actividad recreativa,Ocio,gasto,35000.00
+2026-07-10,Servicio del hogar,Servicios,gasto,94000.00
+2026-07-11,Actividad recreativa,Ocio,gasto,82000.00
+2026-07-12,Compra de alimentos,Alimentacion,gasto,82000.00
+2026-07-13,Actividad recreativa,Ocio,gasto,28000.00
+2026-07-14,Transporte diario,Transporte,gasto,14000.00
+2026-07-15,Compra de alimentos,Alimentacion,gasto,25000.00
+2026-07-16,Material de estudio,Educacion,gasto,24000.00
+2026-07-17,Actividad recreativa,Ocio,gasto,51000.00
+2026-07-18,Material de estudio,Educacion,gasto,28000.00
+2026-07-19,Actividad recreativa,Ocio,gasto,41000.00
+2026-07-20,Actividad recreativa,Ocio,gasto,79000.00
+2026-07-21,Servicio del hogar,Servicios,gasto,57000.00
+2026-07-22,Compra de alimentos,Alimentacion,gasto,23000.00
+2026-07-23,Servicio del hogar,Servicios,gasto,60000.00
+2026-07-24,Compra de alimentos,Alimentacion,gasto,12000.00
+2026-07-25,Actividad recreativa,Ocio,gasto,31000.00
+2026-07-26,Actividad recreativa,Ocio,gasto,35000.00
+2026-07-27,Servicio del hogar,Servicios,gasto,95000.00
+2026-07-28,Servicio del hogar,Servicios,gasto,96000.00
+2026-07-15,Trabajo independiente de ejemplo,Freelance,ingreso,350000.00
+2026-08-01,Salario de ejemplo,Trabajo,ingreso,2800000.00
+2026-08-02,Compra de alimentos,Alimentacion,gasto,26000.00
+2026-08-03,Compra de alimentos,Alimentacion,gasto,31000.00
+2026-08-04,Material de estudio,Educacion,gasto,17000.00
+2026-08-05,Actividad recreativa,Ocio,gasto,33000.00
+2026-08-06,Servicio del hogar,Servicios,gasto,41000.00
+2026-08-07,Compra de alimentos,Alimentacion,gasto,51000.00
+2026-08-08,Actividad recreativa,Ocio,gasto,20000.00
+2026-08-09,Actividad recreativa,Ocio,gasto,41000.00
+2026-08-10,Transporte diario,Transporte,gasto,9000.00
+2026-08-11,Actividad recreativa,Ocio,gasto,67000.00
+2026-08-12,Material de estudio,Educacion,gasto,24000.00
+2026-08-13,Transporte diario,Transporte,gasto,11000.00
+2026-08-14,Transporte diario,Transporte,gasto,19000.00
+2026-08-15,Compra de alimentos,Alimentacion,gasto,34000.00
+2026-08-16,Actividad recreativa,Ocio,gasto,67000.00
+2026-08-17,Transporte diario,Transporte,gasto,14000.00
+2026-08-18,Transporte diario,Transporte,gasto,9000.00
+2026-08-19,Servicio del hogar,Servicios,gasto,29000.00
+2026-08-20,Servicio del hogar,Servicios,gasto,53000.00
+2026-08-21,Transporte diario,Transporte,gasto,20000.00
+2026-08-22,Actividad recreativa,Ocio,gasto,54000.00
+2026-08-23,Transporte diario,Transporte,gasto,13000.00
+2026-08-24,Compra de alimentos,Alimentacion,gasto,36000.00
+2026-08-25,Servicio del hogar,Servicios,gasto,67000.00
+2026-08-26,Actividad recreativa,Ocio,gasto,23000.00
+2026-08-27,Actividad recreativa,Ocio,gasto,59000.00
+2026-08-28,Material de estudio,Educacion,gasto,40000.00
+2026-08-15,Trabajo independiente de ejemplo,Freelance,ingreso,350000.00
+2026-09-01,Salario de ejemplo,Trabajo,ingreso,2800000.00
+2026-09-02,Material de estudio,Educacion,gasto,36000.00
+2026-09-03,Compra de alimentos,Alimentacion,gasto,26000.00
+2026-09-04,Actividad recreativa,Ocio,gasto,37000.00
+2026-09-05,Material de estudio,Educacion,gasto,31000.00
+2026-09-06,Compra de alimentos,Alimentacion,gasto,25000.00
+2026-09-07,Material de estudio,Educacion,gasto,42000.00
+2026-09-08,Actividad recreativa,Ocio,gasto,55000.00
+2026-09-09,Servicio del hogar,Servicios,gasto,102000.00
+2026-09-10,Material de estudio,Educacion,gasto,22000.00
+2026-09-11,Servicio del hogar,Servicios,gasto,98000.00
+2026-09-12,Transporte diario,Transporte,gasto,14000.00
+2026-09-13,Compra de alimentos,Alimentacion,gasto,67000.00
+2026-09-14,Compra de alimentos,Alimentacion,gasto,78000.00
+2026-09-15,Material de estudio,Educacion,gasto,58000.00
+2026-09-16,Transporte diario,Transporte,gasto,17000.00
+2026-09-17,Servicio del hogar,Servicios,gasto,33000.00
+2026-09-18,Actividad recreativa,Ocio,gasto,55000.00
+2026-09-19,Compra de alimentos,Alimentacion,gasto,50000.00
+2026-09-20,Material de estudio,Educacion,gasto,34000.00
+2026-09-21,Servicio del hogar,Servicios,gasto,66000.00
+2026-09-22,Servicio del hogar,Servicios,gasto,62000.00
+2026-09-23,Material de estudio,Educacion,gasto,23000.00
+2026-09-24,Transporte diario,Transporte,gasto,19000.00
+2026-09-25,Servicio del hogar,Servicios,gasto,47000.00
+2026-09-26,Material de estudio,Educacion,gasto,51000.00
+2026-09-27,Actividad recreativa,Ocio,gasto,66000.00
+2026-09-28,Material de estudio,Educacion,gasto,15000.00
+2026-09-15,Trabajo independiente de ejemplo,Freelance,ingreso,350000.00
+2026-10-01,Salario de ejemplo,Trabajo,ingreso,2800000.00
+2026-10-02,Actividad recreativa,Ocio,gasto,51000.00
+2026-10-03,Transporte diario,Transporte,gasto,19000.00
+2026-10-04,Material de estudio,Educacion,gasto,53000.00
+2026-10-05,Actividad recreativa,Ocio,gasto,74000.00
+2026-10-06,Servicio del hogar,Servicios,gasto,81000.00
+2026-10-07,Transporte diario,Transporte,gasto,22000.00
+2026-10-08,Servicio del hogar,Servicios,gasto,46000.00
+2026-10-09,Compra de alimentos,Alimentacion,gasto,48000.00
+2026-10-10,Material de estudio,Educacion,gasto,57000.00
+2026-10-11,Material de estudio,Educacion,gasto,36000.00
+2026-10-12,Compra de alimentos,Alimentacion,gasto,42000.00
+2026-10-13,Actividad recreativa,Ocio,gasto,43000.00
+2026-10-14,Transporte diario,Transporte,gasto,10000.00
+2026-10-15,Compra de alimentos,Alimentacion,gasto,17000.00
+2026-10-16,Transporte diario,Transporte,gasto,21000.00
+2026-10-17,Material de estudio,Educacion,gasto,19000.00
+2026-10-18,Servicio del hogar,Servicios,gasto,78000.00
+2026-10-19,Material de estudio,Educacion,gasto,27000.00
+2026-10-20,Servicio del hogar,Servicios,gasto,88000.00
+2026-10-21,Servicio del hogar,Servicios,gasto,56000.00
+2026-10-22,Transporte diario,Transporte,gasto,6000.00
+2026-10-23,Compra de alimentos,Alimentacion,gasto,66000.00
+2026-10-24,Transporte diario,Transporte,gasto,11000.00
+2026-10-25,Material de estudio,Educacion,gasto,44000.00
+2026-10-26,Compra de alimentos,Alimentacion,gasto,83000.00
+2026-10-27,Transporte diario,Transporte,gasto,9000.00
+2026-10-28,Servicio del hogar,Servicios,gasto,42000.00
+2026-10-15,Trabajo independiente de ejemplo,Freelance,ingreso,350000.00
+2026-11-01,Salario de ejemplo,Trabajo,ingreso,2800000.00
+2026-11-02,Servicio del hogar,Servicios,gasto,92000.00
+2026-11-03,Material de estudio,Educacion,gasto,53000.00
+2026-11-04,Actividad recreativa,Ocio,gasto,71000.00
+2026-11-05,Material de estudio,Educacion,gasto,47000.00
+2026-11-06,Servicio del hogar,Servicios,gasto,95000.00
+2026-11-07,Servicio del hogar,Servicios,gasto,45000.00
+2026-11-08,Servicio del hogar,Servicios,gasto,82000.00
+2026-11-09,Actividad recreativa,Ocio,gasto,46000.00
+2026-11-10,Actividad recreativa,Ocio,gasto,81000.00
+2026-11-11,Servicio del hogar,Servicios,gasto,105000.00
+2026-11-12,Transporte diario,Transporte,gasto,14000.00
+2026-11-13,Servicio del hogar,Servicios,gasto,34000.00
+2026-11-14,Actividad recreativa,Ocio,gasto,45000.00
+2026-11-15,Actividad recreativa,Ocio,gasto,57000.00
+2026-11-16,Actividad recreativa,Ocio,gasto,84000.00
+2026-11-17,Compra de alimentos,Alimentacion,gasto,29000.00
+2026-11-18,Transporte diario,Transporte,gasto,13000.00
+2026-11-19,Servicio del hogar,Servicios,gasto,44000.00
+2026-11-20,Transporte diario,Transporte,gasto,8000.00
+2026-11-21,Servicio del hogar,Servicios,gasto,77000.00
+2026-11-22,Actividad recreativa,Ocio,gasto,84000.00
+2026-11-23,Servicio del hogar,Servicios,gasto,78000.00
+2026-11-24,Compra de alimentos,Alimentacion,gasto,38000.00
+2026-11-25,Servicio del hogar,Servicios,gasto,74000.00
+2026-11-26,Material de estudio,Educacion,gasto,59000.00
+2026-11-27,Compra de alimentos,Alimentacion,gasto,85000.00
+2026-11-28,Servicio del hogar,Servicios,gasto,86000.00
+2026-11-15,Trabajo independiente de ejemplo,Freelance,ingreso,350000.00
+2026-12-01,Salario de ejemplo,Trabajo,ingreso,2800000.00
+2026-12-02,Compra de alimentos,Alimentacion,gasto,57000.00
+2026-12-03,Actividad recreativa,Ocio,gasto,64000.00
+2026-12-04,Servicio del hogar,Servicios,gasto,93000.00
+2026-12-05,Material de estudio,Educacion,gasto,53000.00
+2026-12-06,Transporte diario,Transporte,gasto,21000.00
+2026-12-07,Transporte diario,Transporte,gasto,14000.00
+2026-12-08,Servicio del hogar,Servicios,gasto,87000.00
+2026-12-09,Compra de alimentos,Alimentacion,gasto,61000.00
+2026-12-10,Actividad recreativa,Ocio,gasto,66000.00
+2026-12-11,Transporte diario,Transporte,gasto,20000.00
+2026-12-12,Transporte diario,Transporte,gasto,23000.00
+2026-12-13,Compra de alimentos,Alimentacion,gasto,62000.00
+2026-12-14,Material de estudio,Educacion,gasto,51000.00
+2026-12-15,Compra de alimentos,Alimentacion,gasto,22000.00
+2026-12-16,Servicio del hogar,Servicios,gasto,42000.00
+2026-12-17,Servicio del hogar,Servicios,gasto,48000.00
+2026-12-18,Compra de alimentos,Alimentacion,gasto,45000.00
+2026-12-19,Servicio del hogar,Servicios,gasto,66000.00
+2026-12-20,Transporte diario,Transporte,gasto,20000.00
+2026-12-21,Actividad recreativa,Ocio,gasto,58000.00
+2026-12-22,Servicio del hogar,Servicios,gasto,60000.00
+2026-12-23,Servicio del hogar,Servicios,gasto,57000.00
+2026-12-24,Compra de alimentos,Alimentacion,gasto,72000.00
+2026-12-25,Compra de alimentos,Alimentacion,gasto,81000.00
+2026-12-26,Compra de alimentos,Alimentacion,gasto,56000.00
+2026-12-27,Transporte diario,Transporte,gasto,8000.00
+2026-12-28,Compra de alimentos,Alimentacion,gasto,15000.00
+2026-12-15,Trabajo independiente de ejemplo,Freelance,ingreso,350000.00
